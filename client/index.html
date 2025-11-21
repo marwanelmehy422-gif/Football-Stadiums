@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ملاعب مصر - حجز ملاعب كرة القدم</title>
+
+    
+    <link
+      rel="stylesheet"
+      href="https://js.arcgis.com/4.28/esri/themes/light/main.css"
+    />
+
+    
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    
+    <header class="header">
+      <div class="logo">
+        <span>⚽</span>
+        <h1>ملاعب مصر</h1>
+      </div>
+      <div class="search-container">
+        <input
+          type="text"
+          id="globalSearch"
+          placeholder="ابحث عن ملعب، مدينة، أو منطقة..."
+        />
+        <button id="searchBtn">بحث</button>
+      </div>
+      <button class="booking-manager" id="bookingManager">
+        إدارة الحجوزات
+      </button>
+    </header>
+
+    
+    <div class="main-container">
+      
+      <aside class="sidebar">
+        <div class="filters-section">
+          <h3>🔍 بحث متقدم</h3>
+
+          <div class="filter-group">
+            <label>المدينة:</label>
+            <select id="cityFilter">
+              <option value="">جميع المدن</option>
+              <option value="Cairo">القاهرة</option>
+              <option value="Giza">الجيزة</option>
+              <option value="Alexandria">الإسكندرية</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>نوع الملعب:</label>
+            <select id="typeFilter">
+              <option value="">جميع الأنواع</option>
+              <option value="5 vs 5">5 vs 5</option>
+              <option value="7 vs 7">7 vs 7</option>
+              <option value="11 vs 11">11 vs 11</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label
+              >الحد الأقصى للسعر: <span id="priceValue">150</span> جنيه</label
+            >
+            <input
+              type="range"
+              id="priceFilter"
+              min="50"
+              max="500"
+              value="150"
+            />
+          </div>
+
+          <div class="filter-buttons">
+            <button id="applyFilters" class="apply-btn">تطبيق البحث</button>
+            <button id="resetFilters" class="reset-btn">إعادة التعيين</button>
+          </div>
+        </div>
+
+        
+        <div class="stadiums-list">
+          <h3>📋 قائمة الملاعب</h3>
+          <div id="stadiumsContainer"></div>
+        </div>
+      </aside>
+
+      
+      <main class="map-area">
+        <div id="mapView"></div>
+
+        
+        <div class="map-legend">
+          <h4>🎯 مفتاح الخريطة:</h4>
+          <div class="legend-item">
+            <div class="legend-color color-5v5"></div>
+            <span>ملاعب 5 vs 5</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color color-7v7"></div>
+            <span>ملاعب 7 vs 7</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color color-11v11"></div>
+            <span>ملاعب 11 vs 11</span>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    
+    <div id="bookingModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">📅 حجز ملعب</h2>
+          <button class="close-modal" id="closeModal">×</button>
+        </div>
+
+        <form id="bookingForm">
+          <div class="form-group">
+            <label>📅 التاريخ:</label>
+            <input type="date" id="bookingDate" required />
+          </div>
+
+          <div class="form-group">
+            <label>🕐 الوقت:</label>
+            <div class="time-inputs">
+              <select id="startTime" required>
+                <option value="">من:</option>
+                
+              </select>
+              <select id="endTime" required>
+                <option value="">إلى:</option>
+                
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>👤 الاسم:</label>
+            <input
+              type="text"
+              id="customerName"
+              placeholder="أدخل اسمك الكامل"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>📞 الهاتف:</label>
+            <input
+              type="tel"
+              id="customerPhone"
+              placeholder="أدخل رقم هاتفك"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>📧 البريد الإلكتروني:</label>
+            <input
+              type="email"
+              id="customerEmail"
+              placeholder="أدخل بريدك الإلكتروني"
+            />
+          </div>
+
+          <div class="price-summary" id="priceSummary">💰 الإجمالي: 0 جنيه</div>
+
+          <div class="modal-actions">
+            <button type="submit" class="confirm-btn">تأكيد الحجز</button>
+            <button type="button" class="cancel-btn" id="cancelBooking">
+              
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    
+    <script src="https://js.arcgis.com/4.28/"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>
